@@ -1,0 +1,276 @@
+@import './theme.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--color-text);
+  background: var(--app-page-bg);
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+a {
+  color: var(--color-gold);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-gold-hover);
+  text-decoration: none;
+}
+
+h1,
+.h1 {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 5vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  margin: 0 0 var(--space-md);
+  color: var(--color-text);
+}
+
+h2,
+.h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 3.6vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  margin: 0 0 var(--space-sm);
+  color: var(--color-text);
+}
+
+h3,
+.h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 3.2vw, 1.08rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  margin: 0 0 var(--space-xs);
+  color: var(--color-text);
+}
+
+h4 {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  margin: 0 0 var(--space-xs);
+  color: var(--color-text);
+}
+
+.body-lg {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-text-2);
+}
+
+.body-md {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--color-text-2);
+}
+
+.label-md {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-3);
+}
+
+.caption {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-text-2);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.page-enter {
+  animation: fadeIn var(--transition-slow) ease-out both;
+}
+
+.skeleton {
+  border-radius: var(--radius-md);
+  background: var(--color-surface-3);
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: var(--container-margin);
+  padding-right: var(--container-margin);
+}
+
+.page {
+  padding-bottom: var(--space-xl);
+}
+
+@media (min-width: 900px) {
+  .page--app {
+    padding-bottom: var(--space-lg);
+    padding-left: calc(var(--app-sidebar-width) + var(--container-margin));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+
+  .skeleton {
+    animation: none;
+    opacity: 0.6;
+  }
+
+  @keyframes fadeIn {
+    from,
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* ─── Tabelas de dados (app) — compactas, scroll horizontal no mobile ─── */
+.data-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  max-height: min(68vh, var(--list-scroll-max-height));
+}
+
+@media (min-width: 640px) {
+  .data-table-wrap {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+.data-table-wrap thead th {
+  position: sticky;
+  top: 0;
+  box-shadow: 0 1px 0 var(--color-border);
+}
+
+table.data-table {
+  width: 100%;
+  min-width: min(100%, 520px);
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+@media (max-width: 480px) {
+  table.data-table {
+    font-size: 11.5px;
+    min-width: 0;
+  }
+}
+
+table.data-table th,
+table.data-table td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+@media (min-width: 600px) {
+  table.data-table th,
+  table.data-table td {
+    padding: 8px 12px;
+  }
+}
+
+table.data-table th {
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  background: var(--color-surface-3);
+  color: var(--color-text-2);
+}
+
+table.data-table tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--color-surface-2) 48%, transparent);
+}
+
+@media (hover: hover) {
+  table.data-table tbody tr:hover td {
+    background: color-mix(in srgb, var(--app-accent-blue) 6%, var(--color-surface));
+  }
+}
+
+table.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+table.data-table .data-table-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Células com valores em BRL (use junto de .data-table-num quando fizer sentido) */
+table.data-table .data-table-valor,
+.data-table-valor {
+  color: var(--color-money);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

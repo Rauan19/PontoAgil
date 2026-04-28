@@ -1,0 +1,92 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+
+@media (min-width: 600px) {
+  .toolbar {
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+  }
+}
+
+.hint {
+  margin: 0 0 var(--space-md);
+  max-width: 62ch;
+  font-size: 14px;
+  color: var(--color-text-3);
+  line-height: 1.5;
+}
+
+.err {
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  justify-content: flex-end;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-3);
+  color: var(--color-text-2);
+}
+
+.badge_owner {
+  border-color: color-mix(in srgb, var(--color-navy) 35%, var(--color-border));
+  color: var(--color-navy);
+  background: color-mix(in srgb, var(--color-navy) 8%, var(--color-surface));
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--space-md);
+}
+
+@media (min-width: 560px) {
+  .modalOverlay {
+    align-items: center;
+  }
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay);
+}
+
+.modal {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  max-height: min(85dvh, calc(100dvh - var(--mobile-nav-clearance)));
+  overflow: auto;
+}
+
+.rowActions {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}

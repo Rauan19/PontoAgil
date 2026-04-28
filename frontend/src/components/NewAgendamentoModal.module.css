@@ -1,0 +1,125 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--space-md);
+}
+
+@media (min-width: 560px) {
+  .overlay {
+    align-items: center;
+  }
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay);
+}
+
+.modal {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  max-height: min(90dvh, 720px);
+  overflow: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-modal);
+}
+
+.h2 {
+  font-family: var(--font-display);
+  margin: 0 0 var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.fieldBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.servicoHintValor {
+  color: var(--color-money);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.servicoHint {
+  margin: var(--space-xs) 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-2);
+}
+
+.select {
+  width: 100%;
+  padding: var(--space-md);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  font-size: 15px;
+  font-family: var(--font-body);
+  background: var(--color-surface-3);
+  color: var(--color-text);
+  outline: none;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.select:focus {
+  border-color: var(--color-gold-dim);
+  box-shadow: 0 0 0 2px var(--color-focus-ring);
+}
+
+.textarea {
+  width: 100%;
+  padding: var(--space-md);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  font-size: 15px;
+  font-family: var(--font-body);
+  background: var(--color-surface-3);
+  color: var(--color-text);
+  resize: vertical;
+  min-height: 64px;
+  outline: none;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.textarea:focus {
+  border-color: var(--color-gold-dim);
+  box-shadow: 0 0 0 2px var(--color-focus-ring);
+}
+
+.rowChk {
+  font-size: 14px;
+  color: var(--color-text-2);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: flex-end;
+  margin-top: var(--space-sm);
+}
+
+.err {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-error);
+}

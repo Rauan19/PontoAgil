@@ -1,0 +1,16 @@
+## Normaliza line endings no repositório
+* text=auto eol=lf
+
+## Evita mexer em binários
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.7z binary
+*.exe binary
+*.dll binary
+

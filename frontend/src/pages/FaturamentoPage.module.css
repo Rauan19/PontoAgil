@@ -1,0 +1,137 @@
+.err {
+  color: var(--color-on-error-container);
+  font-weight: 600;
+  margin: 0 0 var(--space-sm);
+}
+
+.filterCard {
+  margin: var(--space-sm) 0;
+}
+
+@media (min-width: 640px) {
+  .filterCard {
+    margin: var(--space-md) 0;
+  }
+}
+
+.filterRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  max-width: 420px;
+}
+
+.filterLabel {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-2);
+}
+
+.filterSelect {
+  font: inherit;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-1);
+  color: var(--color-text);
+}
+
+.gridKpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+@media (min-width: 600px) {
+  .gridKpis {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+  }
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.kpiLabel {
+  font-size: clamp(10px, 3vw, 12px);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-text-2);
+}
+
+.kpiVal {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 4vw, 1.35rem);
+  letter-spacing: 0.04em;
+  color: var(--color-money);
+}
+
+.statusCard {
+  margin-bottom: var(--space-lg);
+}
+
+.h3 {
+  margin: 0 0 var(--space-md);
+  font-size: 1rem;
+}
+
+.statusList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-sm);
+}
+
+.statusList li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-3);
+  font-size: 12px;
+  font-family: var(--font-body);
+}
+
+@media (min-width: 600px) {
+  .statusList li {
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    font-size: 14px;
+  }
+}
+
+.st {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.st_PENDENTE {
+  color: var(--color-tertiary-container);
+}
+
+.st_CONFIRMADO {
+  color: var(--color-money);
+}
+
+.st_CONCLUIDO {
+  color: var(--color-on-surface-variant);
+}
+
+.st_CANCELADO {
+  color: var(--color-error);
+}

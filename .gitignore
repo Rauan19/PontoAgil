@@ -1,0 +1,41 @@
+### Node / TypeScript (monorepo: frontend + backend)
+**/node_modules/
+**/dist/
+**/build/
+**/*.tsbuildinfo
+
+### Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+### Env files / secrets
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.template
+
+### Vite
+**/.vite/
+
+### NestJS
+**/coverage/
+
+### Cursor
+.cursor
+.cursor/
+
+### WhatsApp / Baileys sessions (NÃO versionar)
+backend/.wa-sessions/
+**/.wa-sessions/
+**/creds.json
+
+### OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+

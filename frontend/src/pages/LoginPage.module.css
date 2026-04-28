@@ -1,0 +1,477 @@
+/* Login — hero usa o mesmo azul do app (sidebar/header): --app-blue-1 / --app-blue-2 */
+
+.desktopShell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.root {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.hero {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  min-height: 24vh;
+  max-height: 34vh;
+  padding: clamp(16px, 4vw, 24px) var(--container-margin) clamp(32px, 8vw, 48px);
+  background: linear-gradient(135deg, var(--app-blue-1), var(--app-blue-2));
+  box-shadow: 0 10px 30px rgba(7, 26, 154, 0.16);
+  color: var(--color-text-on-brand);
+}
+
+.heroPattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      118deg,
+      rgba(255, 255, 255, 0.06) 0 1px,
+      transparent 1px 20px
+    ),
+    repeating-linear-gradient(
+      -22deg,
+      rgba(255, 255, 255, 0.05) 0 1px,
+      transparent 1px 26px
+    ),
+    radial-gradient(ellipse 90% 70% at 12% 20%, rgba(74, 167, 255, 0.18), transparent 55%),
+    radial-gradient(ellipse 70% 60% at 88% 10%, rgba(255, 255, 255, 0.08), transparent 50%);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  width: 100%;
+  max-width: min(100%, 320px);
+}
+
+.heroStack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(10px, 2.2vw, 14px);
+}
+
+.heroWelcome {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.28rem, 3.8vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-text-on-brand);
+}
+
+.heroRule {
+  display: block;
+  width: 36px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45) 20%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0.45) 80%,
+    transparent
+  );
+}
+
+/* Mesmo padrão do bloco .brand em AppSidebar (logo + nome no azul). */
+.heroBrand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.heroBrandLogo {
+  flex-shrink: 0;
+  display: block;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+
+.heroBrandName {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.08rem, 3.2vw, 1.22rem);
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  color: var(--color-text-on-brand-muted);
+}
+
+.wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(32px, 6vw, 44px);
+  display: block;
+  color: var(--color-surface);
+  pointer-events: none;
+}
+
+.main {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: -1px;
+  padding: clamp(14px, 3vw, 20px) var(--container-margin) calc(16px + var(--mobile-nav-clearance));
+  display: flex;
+  justify-content: center;
+}
+
+.mainInner {
+  width: 100%;
+  max-width: 400px;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--app-blue-1) 8%, var(--color-surface-2));
+  border: 1px solid var(--color-border);
+}
+
+.tab {
+  flex: 1;
+  border: none;
+  padding: 7px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: var(--font-body);
+  background: transparent;
+  color: var(--color-text-2);
+  transition:
+    color var(--transition-base),
+    background var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.tab:hover {
+  color: var(--app-blue-1);
+}
+
+.tab_on {
+  background:
+    radial-gradient(120% 160% at 20% 0%, rgba(255, 255, 255, 0.14), transparent 55%),
+    color-mix(in srgb, var(--app-led) 16%, rgba(255, 255, 255, 0.06));
+  color: var(--color-text);
+  border: 1px solid color-mix(in srgb, var(--app-led) 32%, var(--color-border));
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.55),
+    0 0 18px var(--app-led-glow);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field {
+  margin-bottom: 10px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-3);
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--color-border);
+  padding: 2px 0 6px;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.inputRow:focus-within {
+  border-bottom-color: color-mix(in srgb, var(--app-accent-blue) 55%, var(--color-border));
+  box-shadow: 0 1px 0 0 color-mix(in srgb, var(--app-accent-blue) 55%, transparent);
+}
+
+.inputIcon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: color-mix(in srgb, var(--app-blue-2) 75%, var(--color-text-3));
+  opacity: 0.85;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text);
+  padding: 2px 0;
+}
+
+.input::placeholder {
+  color: var(--color-text-3);
+}
+
+.eyeBtn {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: -8px -6px -8px 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-2);
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.eyeBtn:hover {
+  color: var(--app-blue-1);
+  background: color-mix(in srgb, var(--app-blue-1) 8%, transparent);
+}
+
+.slugBlock {
+  margin-bottom: 4px;
+}
+
+.submitBtn {
+  width: 100%;
+  margin-top: 4px;
+  min-height: 44px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--app-blue-1), var(--app-blue-2));
+  box-shadow:
+    0 10px 28px rgba(7, 26, 154, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  transition:
+    transform var(--transition-fast),
+    filter var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.submitBtn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.submitBtn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.submitBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.submitOutline {
+  composes: submitBtn;
+  margin-top: 4px;
+  color: var(--app-blue-1);
+  background: transparent;
+  border: 2px solid color-mix(in srgb, var(--app-blue-2) 50%, var(--color-border));
+  box-shadow: none;
+}
+
+.submitOutline:hover:not(:disabled) {
+  filter: none;
+  background: color-mix(in srgb, var(--app-blue-1) 6%, transparent);
+  border-color: var(--app-accent-blue);
+}
+
+.banner {
+  margin: 0 0 8px;
+  padding: 8px 11px;
+  border-radius: var(--radius-md);
+  background: var(--color-error-container);
+  color: var(--color-on-error-container);
+  border: 1px solid color-mix(in srgb, var(--color-error) 18%, var(--color-border));
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.divider {
+  margin: 12px 0;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.switch {
+  margin: 12px 0 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--color-text-2);
+  line-height: 1.5;
+}
+
+.switch a {
+  font-weight: 700;
+  color: var(--app-blue-2);
+}
+
+.switch a:hover {
+  color: var(--app-accent-blue);
+}
+
+.switchSep {
+  color: var(--color-text-3);
+  font-weight: 500;
+}
+
+.loadRow {
+  margin-bottom: 6px;
+}
+
+@media (min-width: 960px) {
+  .desktopShell {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    padding: clamp(20px, 4vw, 48px);
+    background: var(--color-surface-2);
+    box-sizing: border-box;
+  }
+
+  .root {
+    flex: 0 1 auto;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    width: min(920px, calc(100vw - 40px));
+    max-width: min(920px, calc(100vw - 40px));
+    min-height: min(580px, calc(100dvh - 80px));
+    max-height: calc(100dvh - 80px);
+    margin: 0;
+    padding: 0;
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow:
+      var(--app-shadow-soft),
+      0 0 0 1px color-mix(in srgb, var(--app-blue-1) 6%, transparent);
+  }
+
+  .hero {
+    flex: 0 0 44%;
+    width: 44%;
+    max-width: none;
+    min-height: 0;
+    max-height: none;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px 28px 36px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .heroContent {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .heroStack {
+    gap: 14px;
+  }
+
+  .heroWelcome {
+    font-size: clamp(1.45rem, 2.2vw, 1.75rem);
+  }
+
+  .heroBrandName {
+    font-size: 1.14rem;
+    color: var(--color-text-on-brand);
+  }
+
+  .wave {
+    display: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 10%;
+    bottom: 10%;
+    right: 0;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(255, 255, 255, 0.22) 18%,
+      rgba(255, 255, 255, 0.32) 50%,
+      rgba(255, 255, 255, 0.22) 82%,
+      transparent
+    );
+  }
+
+  .main {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin-top: 0;
+    padding: 28px 32px 32px;
+    align-items: stretch;
+    align-self: stretch;
+    background: var(--color-surface);
+    border-radius: 0;
+    box-shadow: none;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mainInner {
+    max-width: 400px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submitBtn {
+    transition: none;
+  }
+}

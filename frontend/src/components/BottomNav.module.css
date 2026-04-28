@@ -1,0 +1,185 @@
+.root {
+  bottom: 0;
+  position: sticky;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: var(--space-sm) var(--space-sm) env(safe-area-inset-bottom, 0px);
+}
+
+@media (min-width: 900px) {
+  .root {
+    display: none;
+  }
+}
+
+.dock {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  width: 100%;
+  max-width: 100%;
+  padding: 3px 6px 6px;
+  border-radius: var(--radius-xl);
+  background: var(--app-chrome-bg);
+  border: 1px solid var(--app-chrome-border);
+  box-shadow: var(--shadow-nav-dock);
+  position: relative;
+}
+
+/* “Notch” visual no centro (estilo da referência). */
+.dock::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 64px;
+  height: 64px;
+  transform: translate(-50%, -12%);
+  border-radius: 999px;
+  background: var(--app-page-bg);
+  box-shadow: 0 10px 22px rgba(15, 26, 46, 0.12);
+  pointer-events: none;
+}
+
+.item {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 4px 7px;
+  text-decoration: none;
+  color: var(--color-text-2);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: clamp(9px, 2.4vw, 10px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition:
+    color var(--transition-base),
+    transform var(--transition-fast),
+    background var(--transition-base);
+}
+
+/* Item do meio vira “botão” circular. */
+.item:nth-child(3) {
+  transform: translateY(-10px);
+}
+
+.item:nth-child(3) .iconWrap {
+  width: 48px;
+  max-width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--app-accent-blue);
+  color: #ffffff;
+  box-shadow: 0 14px 34px rgba(74, 167, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.item:nth-child(3) .label {
+  display: none;
+}
+
+.item:focus-visible {
+  outline: 2px solid color-mix(in srgb, #ffffff 55%, transparent);
+  outline-offset: 2px;
+}
+
+.item:active {
+  transform: scale(0.97);
+}
+
+.item:hover {
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 48px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  color: inherit;
+  transition:
+    background var(--transition-base),
+    color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.item svg {
+  flex-shrink: 0;
+  opacity: 0.9;
+  transition: opacity var(--transition-base);
+}
+
+.item_active {
+  color: var(--color-text);
+}
+
+.item_active .iconWrap {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid color-mix(in srgb, var(--app-led) 22%, var(--color-border));
+  color: var(--color-text);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 0 18px var(--app-led-glow);
+}
+
+/* Não sobrescreve o botão central. */
+.item_active:nth-child(3) .iconWrap {
+  background: var(--app-accent-blue);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 14px 34px rgba(74, 167, 255, 0.35);
+}
+
+.item_active svg {
+  opacity: 1;
+}
+
+.label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  padding: 0 2px;
+}
+
+@media (max-width: 380px) {
+  .root {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .dock {
+    padding: 3px 4px 6px;
+    gap: 4px;
+  }
+
+  .item {
+    padding: 8px 4px 8px;
+  }
+
+  .label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item:active {
+    transform: none;
+  }
+}

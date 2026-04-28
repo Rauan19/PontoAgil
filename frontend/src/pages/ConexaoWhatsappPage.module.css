@@ -1,0 +1,88 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.lead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 11px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.badgeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-text-3);
+}
+
+.badge_ok .badgeDot {
+  background: var(--color-success);
+}
+
+.badge_warn .badgeDot {
+  background: var(--color-warning);
+}
+
+.badge_err .badgeDot {
+  background: var(--color-error);
+}
+
+.qrBox {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: 1px dashed color-mix(in srgb, var(--app-blue-1) 22%, var(--color-border));
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-2);
+}
+
+.qrCode {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  font-size: 12px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: #ffffff;
+  color: #0f1824;
+  overflow: auto;
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.err {
+  color: var(--color-error);
+  font-weight: 600;
+}
+

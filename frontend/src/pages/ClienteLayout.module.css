@@ -1,0 +1,339 @@
+.shell {
+  min-height: 100dvh;
+  background: var(--app-page-bg);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(135deg, var(--app-blue-1), var(--app-blue-2));
+  box-shadow: 0 10px 30px rgba(7, 26, 154, 0.12);
+}
+
+.headerInner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-lg);
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.menuBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--color-text-on-brand);
+  cursor: pointer;
+  transition:
+    background var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.menuBtn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.menuBtn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 2px;
+}
+
+.menuIcon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 22px;
+}
+
+.menuBar {
+  display: block;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  justify-self: end;
+}
+
+.lead {
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--color-text-on-brand);
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin-top: 2px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-text-on-brand-muted);
+}
+
+.logo {
+  justify-self: end;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+.action {
+  color: var(--color-text-on-brand) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.action:hover:not(:disabled) {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+.drawerBackdrop {
+  display: none;
+}
+
+.pickModal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: var(--space-lg);
+  pointer-events: none;
+}
+
+.pickCard {
+  width: min(520px, calc(100vw - 32px));
+  background: var(--app-card-bg-soft);
+  border: 1px solid var(--app-card-border);
+  border-radius: var(--app-radius-card);
+  box-shadow: var(--app-shadow-card);
+  padding: var(--space-lg);
+  pointer-events: auto;
+}
+
+.pickHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.pickTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+.pickSubtitle {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--color-text-2);
+}
+
+.pickActions {
+  margin-top: var(--space-md);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xl);
+}
+
+.aside {
+  flex: 0 0 200px;
+  position: sticky;
+  top: 12px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.navLink {
+  display: block;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-2);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition:
+    background var(--transition-base),
+    color var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.navLink:hover {
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--app-accent-blue) 8%, var(--color-surface-2));
+  border-color: color-mix(in srgb, var(--app-accent-blue) 22%, var(--color-border));
+}
+
+.navLink_active {
+  color: var(--app-blue-1);
+  background: color-mix(in srgb, var(--app-accent-blue) 12%, var(--color-surface-2));
+  border-color: color-mix(in srgb, var(--app-blue-2) 28%, var(--color-border));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--app-led) 18%, transparent);
+}
+
+.navCta {
+  margin-top: var(--space-xs);
+  width: 100%;
+  justify-content: center;
+}
+
+.outlet {
+  flex: 1;
+  min-width: 0;
+  padding-top: 0;
+}
+
+@media (max-width: 720px) {
+  .headerInner {
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto auto;
+  }
+
+  .menuBtn {
+    display: inline-flex;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .lead {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .logo {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .headerActions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: stretch;
+    justify-content: stretch;
+  }
+
+  .headerActions a {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .headerActions button {
+    flex: 1;
+  }
+
+  .drawerBackdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(10, 18, 32, 0.48);
+    cursor: pointer;
+    animation: fadeBackdrop 0.2s ease-out both;
+  }
+
+  .pickModal {
+    padding: var(--space-md);
+  }
+
+  @keyframes fadeBackdrop {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .body {
+    flex-direction: column;
+    gap: var(--space-md);
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+  }
+
+  .aside {
+    position: fixed;
+    z-index: 50;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(288px, 88vw);
+    flex: none;
+    margin: 0;
+    padding: calc(var(--space-xl) + env(safe-area-inset-top, 0px)) var(--space-lg)
+      var(--space-xl);
+    background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-surface-2) 100%);
+    border-right: 1px solid var(--app-card-border);
+    box-shadow: 12px 0 40px rgba(15, 24, 36, 0.18);
+    transform: translateX(-102%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .aside_open {
+    transform: translateX(0);
+    pointer-events: auto;
+    visibility: visible;
+  }
+
+  .nav {
+    flex-direction: column;
+  }
+
+  .navLink {
+    text-align: left;
+  }
+
+  .navCta {
+    margin-top: var(--space-sm);
+    width: 100%;
+  }
+}

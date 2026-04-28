@@ -1,0 +1,33 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+  padding: 6px 0;
+}
+
+@media (min-width: 600px) {
+  .bar {
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+    padding: var(--space-sm) 0;
+  }
+}
+
+.meta {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-3);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.pageBtn {
+  min-width: 40px;
+}

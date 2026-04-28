@@ -1,0 +1,300 @@
+.wrap {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: min(7dvh, 44px) var(--container-margin);
+  background: #f0f2f5;
+  animation: fadeIn var(--transition-slow) ease-out both;
+  position: relative;
+  overflow: hidden;
+}
+
+.wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(980px 560px at 16% 20%, rgba(196, 30, 58, 0.22), transparent 62%),
+    radial-gradient(900px 560px at 84% 16%, rgba(21, 45, 74, 0.22), transparent 60%),
+    radial-gradient(1100px 640px at 46% 108%, rgba(255, 255, 255, 0.7), transparent 60%),
+    linear-gradient(120deg, rgba(196, 30, 58, 0.07), transparent 35%, rgba(21, 45, 74, 0.07));
+  opacity: 1;
+  pointer-events: none;
+  animation: authBgDrift 9.5s ease-in-out infinite;
+}
+
+.wrap::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 24%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(21, 45, 74, 0.045) 0 1px,
+      transparent 1px 44px
+    );
+  mix-blend-mode: multiply;
+  opacity: 0.12;
+  transform: rotate(-10deg) translateY(-4%);
+  pointer-events: none;
+  animation: authGridDrift 14s ease-in-out infinite;
+}
+
+.wrap::marker {
+  content: '';
+}
+
+@keyframes authBgDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: saturate(1.05);
+  }
+  50% {
+    transform: translate3d(2.5%, -1.5%, 0) scale(1.03);
+    filter: saturate(1.18);
+  }
+}
+
+@keyframes authGridDrift {
+  0%,
+  100% {
+    transform: rotate(-10deg) translateY(-4%) translateX(0);
+    opacity: 0.11;
+  }
+  50% {
+    transform: rotate(-10deg) translateY(-4%) translateX(-2.2%);
+    opacity: 0.16;
+  }
+}
+
+.shell {
+  width: 100%;
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(360px, 1fr) minmax(380px, 460px);
+  gap: clamp(18px, 5vw, 72px);
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.sideInner {
+  width: 100%;
+  max-width: 680px;
+}
+
+.logoLine {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(21, 45, 74, 0.72);
+}
+
+.sideTitle {
+  margin: 10px 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #152d4a;
+}
+
+.sideSubtitle {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(20, 25, 32, 0.72);
+  max-width: 48ch;
+}
+
+.floatingWrap {
+  margin-top: 18px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.floatingBubble {
+  width: 120px;
+  height: 120px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(21, 45, 74, 0.12);
+  box-shadow:
+    0 26px 70px rgba(21, 45, 74, 0.18),
+    0 0 0 1px rgba(196, 30, 58, 0.06);
+  animation: floatY 5.2s ease-in-out infinite;
+}
+
+.floatingLabel {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(21, 45, 74, 0.68);
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--app-card-bg-soft);
+  border: 1px solid var(--app-card-border);
+  border-radius: var(--app-radius-card);
+  box-shadow: var(--app-shadow-card);
+  color: var(--color-text);
+  position: relative;
+  z-index: 1;
+  justify-self: end;
+}
+
+.formTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-navy);
+}
+
+.formSubtitle {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-text-2);
+}
+
+.form {
+  margin-top: var(--space-sm);
+}
+
+.divider {
+  margin: var(--space-md) 0;
+  height: 1px;
+  background: rgba(21, 45, 74, 0.12);
+}
+
+.banner {
+  margin: 0 0 var(--space-sm);
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--color-error-container);
+  color: var(--color-on-error-container);
+  border: 1px solid color-mix(in srgb, var(--color-error) 18%, var(--color-border));
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.switch {
+  margin: var(--space-md) 0 0;
+  font-size: 13px;
+  font-family: var(--font-body);
+  color: var(--color-text-2);
+  text-align: center;
+}
+
+.tabs {
+  display: flex;
+  gap: var(--space-xs);
+  margin: var(--space-sm) 0 var(--space-sm);
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(21, 45, 74, 0.06);
+  border: 1px solid rgba(21, 45, 74, 0.12);
+}
+
+.tab {
+  flex: 1;
+  border: none;
+  padding: 10px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  background: transparent;
+  color: rgba(21, 45, 74, 0.75);
+  transition:
+    color var(--transition-base),
+    background var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.tab:hover {
+  color: rgba(21, 45, 74, 1);
+}
+
+.tab_on {
+  background: rgba(196, 30, 58, 0.12);
+  color: rgba(21, 45, 74, 1);
+  border: 1px solid rgba(196, 30, 58, 0.35);
+  box-shadow: 0 0 0 1px rgba(196, 30, 58, 0.14), 0 10px 22px rgba(21, 45, 74, 0.12);
+}
+
+.tabHint {
+  margin: 0 0 var(--space-md);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-text-2);
+}
+
+@media (max-width: 880px) {
+  .shell {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+
+  .side {
+    display: none;
+  }
+}
+
+.trialNote {
+  margin: 0 0 var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(21, 45, 74, 0.12);
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(21, 45, 74, 0.82);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floatingBubble {
+    animation: none;
+  }
+
+  .wrap {
+    animation: none;
+  }
+
+  .wrap::before,
+  .wrap::after {
+    animation: none;
+  }
+}

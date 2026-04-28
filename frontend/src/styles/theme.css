@@ -1,0 +1,226 @@
+/* ═══ PontoAgil — paleta barbearia clássica (azul + vermelho, sólida) ═══ */
+
+:root {
+  /* ═══ Dark metallic / anodized aesthetic (pedido) ═══ */
+  --color-navy: #0b1220;
+  --color-navy-mid: #0f1a2e;
+  --color-navy-light: #1a2b4a;
+
+  /* Vermelho permanece só para estados de erro/perigo */
+  --color-barber-red: #ff365a;
+  --color-barber-red-hover: #ff4d6e;
+  --color-barber-red-dim: #c81f3a;
+
+  /* “Metal base” do app (sidebar/header/dock) */
+  --color-nav-bg: #070b10;
+  --color-brand: #d8e2f0;
+  --color-brand-mid: #b9c7dc;
+  --color-brand-light: #8ea3bf;
+
+  /* Superfícies (branco + azul claro) — evitar “cinza” */
+  --color-surface: #ffffff;
+  --color-surface-2: #f7fbff;
+  --color-surface-3: #edf4ff;
+  --color-border: rgba(15, 26, 46, 0.12);
+  --color-border-hover: rgba(15, 26, 46, 0.2);
+
+  /* LED sapphire (acento principal) */
+  --app-blue-1: #0a2bd1;
+  --app-blue-2: #1a6dff;
+  --app-accent-blue: #4aa7ff;
+  --app-led: #4aa7ff;
+  --app-led-hot: #8fd2ff;
+  --app-led-glow: rgba(74, 167, 255, 0.26);
+  --app-led-strip: linear-gradient(90deg, transparent, rgba(74, 167, 255, 0.95), transparent);
+
+  /* “Chrome” do app (header/sidebar/dock) — alumínio claro */
+  --app-chrome-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(244, 247, 252, 0.88) 100%);
+  --app-chrome-border: rgba(15, 26, 46, 0.14);
+  --app-chrome-shadow: 0 10px 28px rgba(15, 26, 46, 0.12);
+
+  /* Fundo do app: alumínio escovado claro + luz azul sutil */
+  --app-page-bg:
+    radial-gradient(900px 520px at 18% 0%, rgba(74, 167, 255, 0.16), transparent 62%),
+    radial-gradient(900px 520px at 90% 10%, rgba(10, 43, 209, 0.08), transparent 62%),
+    linear-gradient(180deg, #ffffff 0%, #f6f8fc 55%, #ffffff 100%);
+
+  /* Cards: fundo branco (pedido) */
+  --app-card-bg: rgba(255, 255, 255, 0.78);
+  --app-card-bg-soft: #ffffff;
+  --app-card-border: rgba(15, 26, 46, 0.12);
+  --app-card-border-strong: rgba(74, 167, 255, 0.34);
+  --app-card-highlight: transparent;
+
+  --app-shadow-soft: 0 18px 60px rgba(15, 26, 46, 0.14);
+  --app-shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(15, 26, 46, 0.08),
+    0 10px 28px rgba(15, 26, 46, 0.12),
+    0 0 0 1px rgba(74, 167, 255, 0.08);
+  --app-shadow-card-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(15, 26, 46, 0.1),
+    0 18px 44px rgba(15, 26, 46, 0.14),
+    0 0 22px rgba(74, 167, 255, 0.18);
+
+  --app-radius-card: 18px;
+  --app-radius-control: 14px;
+
+  /* Acento principal (legado “gold” nos módulos) -> LED azul */
+  --color-gold: var(--app-led);
+  --color-gold-hover: var(--app-led-hot);
+  --color-gold-dim: color-mix(in srgb, var(--app-led) 72%, #7aa7d6);
+  --color-gold-glow: var(--app-led-glow);
+  --color-gold-border-25: color-mix(in srgb, var(--app-led) 30%, transparent);
+
+  /* TEXTO (crisp, técnico, escuro) */
+  --color-text: #0f1824;
+  --color-text-2: rgba(15, 24, 36, 0.76);
+  --color-text-3: rgba(15, 24, 36, 0.56);
+  --color-cream: #ffffff;
+  --color-brand-ink: #0f1824;
+  --color-text-on-brand: #ffffff;
+  --color-text-on-brand-muted: rgba(255, 255, 255, 0.76);
+
+  /* SEMÂNTICAS */
+  --color-success: #22c55e;
+  --color-success-bg: rgba(34, 197, 94, 0.12);
+  --color-error: #ff365a;
+  --color-error-bg: rgba(255, 54, 90, 0.12);
+  --color-warning: #f59e0b;
+  --color-warning-bg: rgba(245, 158, 11, 0.12);
+
+  /* Valores em R$ / KPIs monetários (mesmo azul do card plano Pro) */
+  --color-money: var(--app-blue-1);
+  --color-money-bright: var(--app-blue-2);
+  --color-money-bg: color-mix(in srgb, var(--app-accent-blue) 12%, #ffffff);
+  --color-money-border: color-mix(in srgb, var(--app-accent-blue) 30%, var(--color-border));
+
+  /* TIPOGRAFIA — Roboto */
+  --font-display: 'Roboto', system-ui, -apple-system, sans-serif;
+  --font-body: 'Roboto', system-ui, -apple-system, sans-serif;
+
+  /* ESPAÇAMENTOS */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-base: var(--space-sm);
+
+  /* BORDAS */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* TRANSIÇÕES */
+  --transition-fast: 150ms ease-out;
+  --transition-base: 220ms ease-out;
+  --transition-slow: 380ms ease-out;
+
+  /* DERIVADOS UI */
+  --color-overlay: rgba(15, 24, 36, 0.55);
+  --color-focus-ring: color-mix(in srgb, var(--app-led) 55%, transparent);
+  --color-error-ring: color-mix(in srgb, var(--color-error) 35%, transparent);
+  --shadow-card: var(--app-shadow-card);
+  --shadow-card-hover: var(--app-shadow-card-hover);
+  --shadow-modal:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 16px 48px rgba(15, 26, 46, 0.18),
+    0 0 0 1px rgba(15, 26, 46, 0.08);
+  --shadow-gold:
+    0 0 0 1px color-mix(in srgb, var(--app-led) 24%, transparent),
+    0 0 28px var(--app-led-glow);
+  --shadow-sidebar: 4px 0 26px rgba(15, 26, 46, 0.12);
+  --shadow-nav-dock: 0 -2px 34px rgba(15, 26, 46, 0.16);
+
+  --touch-min: 44px;
+  --app-sidebar-width: 240px;
+  /* Dock + labels + safe area (valor generoso para nada ficar sob o menu fixo) */
+  --mobile-nav-clearance: 0px;
+  /*
+   * Listas/tabelas roláveis: 100svh evita barra do browser (dvh “passa” por baixo do dock).
+   * Subtrai chrome do topo + clearance do menu inferior.
+   */
+  --list-scroll-max-height: calc((100svh - 12rem - var(--mobile-nav-clearance)) * 1.15);
+  --container-margin: 16px;
+
+  --radius: var(--radius-md);
+
+  /* Ponte — nomes legados nos .module.css */
+  --color-background: var(--color-surface);
+  --color-on-background: var(--color-text);
+  --color-surface-dim: var(--color-surface-2);
+  --color-surface-bright: var(--color-surface-2);
+  --color-surface-container-lowest: var(--color-surface-2);
+  --color-surface-container-low: var(--color-surface-2);
+  --color-surface-container: var(--color-surface-3);
+  --color-surface-container-high: var(--color-surface-3);
+  --color-surface-container-highest: var(--color-surface-3);
+  --color-surface-variant: var(--color-surface-3);
+  --color-on-surface: var(--color-text);
+  --color-on-surface-variant: var(--color-text-2);
+  --color-inverse-surface: #0a0f16;
+  --color-inverse-on-surface: #eef6ff;
+  --color-outline: var(--color-border-hover);
+  --color-outline-variant: var(--color-border);
+  --color-surface-tint: var(--color-navy-light);
+
+  --color-primary: var(--app-led);
+  --color-on-primary: #ffffff;
+  --color-primary-fill: var(--app-blue-1);
+  --color-primary-fill-top: var(--app-blue-2);
+  --color-on-primary-fill: #ffffff;
+  --color-primary-container: color-mix(in srgb, var(--app-led) 12%, var(--color-surface-2));
+  --color-on-primary-container: color-mix(in srgb, var(--app-led) 70%, #bcd7ff);
+  --color-inverse-primary: #7eb8ff;
+
+  --color-on-primary-fixed: #ffffff;
+  --color-primary-fixed-dim: var(--color-barber-red-dim);
+
+  --color-secondary: var(--color-success);
+  --color-on-secondary: #f6fffb;
+  --color-secondary-container: var(--color-success-bg);
+  --color-on-secondary-container: var(--color-success);
+
+  --color-tertiary: var(--color-warning);
+  --color-on-tertiary: #141920;
+  --color-tertiary-container: var(--color-warning-bg);
+  --color-on-tertiary-container: var(--color-warning);
+
+  --color-on-error: #ffffff;
+  --color-error-container: var(--color-error-bg);
+  --color-on-error-container: #7a1f19;
+
+  /* Compat: código antigo que ainda referencia “metallic” = mesmo azul sólido */
+  --color-brand-metallic: var(--color-nav-bg);
+}
+
+@media (max-width: 480px) {
+  :root {
+    --container-margin: 12px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --container-margin: 24px;
+    --list-scroll-max-height: calc((100svh - 11rem - var(--mobile-nav-clearance)) * 1.15);
+  }
+}
+
+@media (min-width: 900px) {
+  :root {
+    --list-scroll-max-height: calc(min(72dvh, 100svh - 7rem) * 1.15);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --container-margin: 40px;
+  }
+}

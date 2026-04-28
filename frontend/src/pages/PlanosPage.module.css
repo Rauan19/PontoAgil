@@ -1,0 +1,480 @@
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 4.5vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: linear-gradient(110deg, var(--app-blue-1) 0%, var(--app-accent-blue) 45%, var(--color-gold) 95%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.err {
+  color: var(--color-on-error-container);
+  font-weight: 600;
+  margin: 0 0 var(--space-md);
+}
+
+.meuPlano {
+  margin-bottom: var(--space-xl);
+  padding: var(--space-lg);
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--app-accent-blue) 28%, var(--color-border));
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--app-accent-blue) 14%, transparent) 0%, transparent 55%),
+    radial-gradient(90% 70% at 100% 100%, color-mix(in srgb, var(--color-gold) 12%, transparent) 0%, transparent 50%),
+    linear-gradient(165deg, #ffffff 0%, #f4f7ff 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 24px 56px rgba(7, 26, 154, 0.1);
+}
+
+.meuPlanoHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+.meuPlanoTitulo {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-2);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.badge_free {
+  border-color: color-mix(in srgb, var(--app-accent-blue) 35%, var(--color-border));
+  background: linear-gradient(135deg, #fff 0%, color-mix(in srgb, var(--app-accent-blue) 8%, #fff) 100%);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--app-accent-blue) 12%, transparent);
+}
+
+.badge_pro {
+  border-color: color-mix(in srgb, var(--color-gold) 50%, var(--color-border));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-gold) 22%, #1a1528) 0%, #0f0d18 100%);
+  color: color-mix(in srgb, var(--color-gold) 95%, #fff);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-gold) 25%, transparent),
+    0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.lojaNome {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--app-blue-1);
+}
+
+.lojaMeta {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-text-2);
+}
+
+.ctaRow {
+  margin-top: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.planoProFooter {
+  margin-top: auto;
+  padding-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+  align-items: stretch;
+}
+
+/** CTA pagamento Pro — azul LED (gateway no futuro). */
+.ctaPagamentoPro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border-radius: var(--app-radius-control);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid color-mix(in srgb, var(--app-accent-blue) 55%, rgba(255, 255, 255, 0.22));
+  cursor: pointer;
+  color: #ffffff;
+  background:
+    radial-gradient(120% 140% at 22% 0%, rgba(255, 255, 255, 0.28), transparent 55%),
+    linear-gradient(135deg, var(--app-blue-1), var(--app-blue-2));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--app-led) 30%, transparent),
+    0 10px 28px rgba(0, 0, 0, 0.5),
+    0 0 24px color-mix(in srgb, var(--app-accent-blue) 42%, transparent);
+  transition:
+    filter var(--transition-base),
+    transform var(--transition-fast),
+    box-shadow var(--transition-base);
+}
+
+.ctaPagamentoPro:hover:not(:disabled) {
+  filter: brightness(1.07) saturate(1.06);
+}
+
+.ctaPagamentoPro:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ctaPagamentoPro:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  filter: grayscale(0.12);
+  box-shadow: none;
+}
+
+.ctaPagamentoPro:focus-visible {
+  outline: 2px solid var(--app-led);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctaPagamentoPro:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+.planoProHint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--color-text-2);
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl);
+    align-items: stretch;
+  }
+}
+
+.secTitle {
+  margin: 0 0 var(--space-md);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-3);
+}
+
+/* Cards premium (fora do Card genérico para controle total do visual) */
+.planoArticle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 22rem;
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+  border-radius: 22px;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.25s ease;
+}
+
+.planoArticle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.55;
+  background: radial-gradient(80% 50% at 50% 0%, rgba(255, 255, 255, 0.22), transparent 70%);
+  z-index: 0;
+}
+
+.planoArticle > * {
+  position: relative;
+  z-index: 1;
+}
+
+.planoArticle_trial {
+  border: 1px solid color-mix(in srgb, var(--app-accent-blue) 42%, var(--color-border));
+  background:
+    linear-gradient(145deg, #ffffff 0%, #eef4ff 38%, #f8f6ff 100%),
+    linear-gradient(135deg, color-mix(in srgb, var(--app-accent-blue) 8%, transparent), transparent);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 0 0 1px rgba(255, 255, 255, 0.35) inset,
+    0 20px 50px rgba(10, 43, 209, 0.12),
+    0 0 60px color-mix(in srgb, var(--app-accent-blue) 14%, transparent);
+}
+
+.planoArticle_pro {
+  border: 1px solid color-mix(in srgb, var(--color-gold) 45%, #2a2438);
+  background:
+    linear-gradient(160deg, #16121f 0%, #0c0a12 48%, #12101c 100%),
+    radial-gradient(100% 80% at 20% 0%, color-mix(in srgb, var(--color-gold) 18%, transparent) 0%, transparent 55%);
+  color: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 0 0 1px rgba(0, 0, 0, 0.35) inset,
+    0 28px 64px rgba(0, 0, 0, 0.45),
+    0 0 80px color-mix(in srgb, var(--color-gold) 12%, transparent);
+}
+
+.planoArticle:hover {
+  transform: translateY(-4px) scale(1.01);
+}
+
+.planoArticle_atual.planoArticle_trial {
+  border-color: color-mix(in srgb, var(--app-accent-blue) 65%, var(--color-border));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 0 0 2px color-mix(in srgb, var(--app-accent-blue) 35%, transparent),
+    0 28px 60px rgba(10, 43, 209, 0.18);
+}
+
+.planoArticle_atual.planoArticle_pro {
+  border-color: color-mix(in srgb, var(--color-gold) 70%, #3d3548);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.1) inset,
+    0 0 0 2px color-mix(in srgb, var(--color-gold) 45%, transparent),
+    0 32px 70px rgba(0, 0, 0, 0.55),
+    0 0 100px color-mix(in srgb, var(--color-gold) 18%, transparent);
+}
+
+.selo {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-bottom: var(--space-sm);
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.planoArticle_trial .selo {
+  color: var(--app-blue-1);
+  background: color-mix(in srgb, var(--app-accent-blue) 16%, #fff);
+  border: 1px solid color-mix(in srgb, var(--app-accent-blue) 35%, transparent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--app-accent-blue) 15%, transparent);
+}
+
+.planoArticle_pro .selo {
+  color: #1a1528;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-gold) 92%, #fff), var(--color-gold));
+  border: 1px solid color-mix(in srgb, var(--color-gold) 55%, #fff);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--color-gold) 35%, transparent);
+}
+
+.ribbon {
+  position: absolute;
+  top: 16px;
+  right: -6px;
+  z-index: 2;
+  padding: 6px 14px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(100deg, var(--app-blue-1), var(--app-accent-blue));
+  border-radius: 6px 2px 6px 6px;
+  box-shadow: 0 4px 16px rgba(7, 26, 154, 0.35);
+}
+
+.planoArticle_pro .ribbon {
+  background: linear-gradient(100deg, color-mix(in srgb, var(--color-gold) 85%, #b8860b), var(--color-gold));
+  color: #141018;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.planoNome {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 4vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.planoArticle_trial .planoNome {
+  color: var(--color-text);
+}
+
+.planoArticle_pro .planoNome {
+  background: linear-gradient(95deg, #fff 0%, color-mix(in srgb, var(--color-gold) 88%, #fff) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.planoCodigo {
+  margin: 0 0 var(--space-sm);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.planoArticle_trial .planoCodigo {
+  color: var(--color-text-3);
+}
+
+.planoArticle_pro .planoCodigo {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.planoPreco {
+  margin: 0 0 var(--space-xs);
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
+  font-weight: 800;
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+}
+
+.planoArticle_trial .planoPreco {
+  color: var(--app-blue-1);
+}
+
+.planoArticle_pro .planoPreco {
+  color: color-mix(in srgb, var(--color-gold) 95%, #fff);
+  text-shadow: 0 0 28px color-mix(in srgb, var(--color-gold) 35%, transparent);
+}
+
+.planoPrecoDetalhe {
+  margin: 0 0 var(--space-md);
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.planoArticle_trial .planoPrecoDetalhe {
+  color: var(--color-text-2);
+}
+
+.planoArticle_pro .planoPrecoDetalhe {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.planoTagline {
+  margin: 0 0 var(--space-md);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.planoArticle_trial .planoTagline {
+  color: var(--color-text-2);
+}
+
+.planoArticle_pro .planoTagline {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.list li {
+  position: relative;
+  margin-bottom: 10px;
+  padding-left: 1.35rem;
+}
+
+.list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+.planoArticle_trial .list {
+  color: var(--color-text);
+}
+
+.planoArticle_trial .list li::before {
+  background: linear-gradient(135deg, var(--app-accent-blue), var(--app-blue-1));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--app-accent-blue) 45%, transparent);
+}
+
+.planoArticle_pro .list {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.planoArticle_pro .list li::before {
+  background: linear-gradient(135deg, var(--color-gold), color-mix(in srgb, var(--color-gold) 70%, #fff));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-gold) 40%, transparent);
+}
+
+.nota {
+  margin: var(--space-xl) 0 0;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--color-gold) 22%, var(--color-border));
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--app-blue-1) 5%, var(--color-surface-2)) 0%, var(--color-surface-2) 100%);
+
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-text-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planoArticle:hover {
+    transform: none;
+  }
+}
